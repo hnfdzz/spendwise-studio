@@ -23,6 +23,139 @@ export interface Bill {
   icon: string;
 }
 
+// Inline Vector Icon Components (Premium Fintech Style)
+const HomeIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 00-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+  </svg>
+);
+
+const DashboardIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-4a1 1 0 011-1h4a1 1 0 011 1v8a1 1 0 01-1 1h-4a1 1 0 01-1-1v-8z" />
+  </svg>
+);
+
+const AnalyticsIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+  </svg>
+);
+
+const TrendingDownIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6" />
+  </svg>
+);
+
+const CreditCardIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+  </svg>
+);
+
+const ReceiptIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+  </svg>
+);
+
+const SparklesIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+  </svg>
+);
+
+const DiamondIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 2L2 9l10 13 10-13-10-7zM2 9h20" />
+  </svg>
+);
+
+const EditIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+  </svg>
+);
+
+const BriefcaseIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+  </svg>
+);
+
+const ShoppingBagIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+  </svg>
+);
+
+const ZapIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+  </svg>
+);
+
+const WifiIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+  </svg>
+);
+
+const DropletIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+  </svg>
+);
+
+const FilmIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+  </svg>
+);
+
+const QrCodeIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-6v3m0 0h1.5m1.5 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+  </svg>
+);
+
+const WalletIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 4h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+  </svg>
+);
+
+const BankIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+  </svg>
+);
+
+const CheckCircleIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+);
+
+const ArrowRightIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+  </svg>
+);
+
+const TrashIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+  </svg>
+);
+
+const XIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
 const DEFAULT_TRANSACTIONS: Transaction[] = [
   { id: "1", title: "Gaji Bulanan", amount: 8500000, type: "pemasukan", category: "Gaji", date: "2026-08-01", paymentMethod: "Transfer Bank" },
   { id: "2", title: "Belanja Bulanan Supermarket", amount: 1200000, type: "pengeluaran", category: "Kebutuhan Pokok", date: "2026-08-05", paymentMethod: "BCA VA" },
@@ -31,41 +164,41 @@ const DEFAULT_TRANSACTIONS: Transaction[] = [
 ];
 
 const DEFAULT_BILLS: Bill[] = [
-  { id: "b1", name: "Listrik PLN & Token", category: "Utilitas", amount: 450000, dueDate: "25 Aug 2026", status: "Belum Bayar", icon: "⚡" },
-  { id: "b2", name: "Internet Biznet Home 100Mbps", category: "Internet", amount: 375000, dueDate: "28 Aug 2026", status: "Belum Bayar", icon: "🌐" },
-  { id: "b3", name: "Air PDAM Langganan", category: "Utilitas", amount: 120000, dueDate: "30 Aug 2026", status: "Belum Bayar", icon: "💧" },
-  { id: "b4", name: "Subscription Netflix Premium", category: "Hiburan", amount: 186000, dueDate: "01 Sep 2026", status: "Lunas", icon: "🎬" },
+  { id: "b1", name: "Listrik PLN & Token", category: "Utilitas", amount: 450000, dueDate: "25 Aug 2026", status: "Belum Bayar", icon: "utility" },
+  { id: "b2", name: "Internet Biznet Home 100Mbps", category: "Internet", amount: 375000, dueDate: "28 Aug 2026", status: "Belum Bayar", icon: "internet" },
+  { id: "b3", name: "Air PDAM Langganan", category: "Utilitas", amount: 120000, dueDate: "30 Aug 2026", status: "Belum Bayar", icon: "water" },
+  { id: "b4", name: "Subscription Netflix Premium", category: "Hiburan", amount: 186000, dueDate: "01 Sep 2026", status: "Lunas", icon: "entertainment" },
 ];
 
 const PAYMENT_METHODS = [
   {
     category: "Instant & QR Code",
     methods: [
-      { id: "qris", name: "QRIS All Payment", logo: "📱", desc: "Scan via GoPay, OVO, ShopeePay, BCA Mobile" },
+      { id: "qris", name: "QRIS All Payment", logo: "qris", desc: "Scan via GoPay, OVO, ShopeePay, BCA Mobile" },
     ]
   },
   {
     category: "E-Wallet Instant",
     methods: [
-      { id: "gopay", name: "GoPay", logo: "🟢", desc: "Potong saldo GoPay langsung" },
-      { id: "ovo", name: "OVO", logo: "🟣", desc: "Notifikasi pembayaran ke aplikasi OVO" },
-      { id: "dana", name: "DANA", logo: "🔵", desc: "Dompet digital DANA Indonesia" },
-      { id: "shopeepay", name: "ShopeePay", logo: "🟠", desc: "Saldo ShopeePay & SPayLater" },
+      { id: "gopay", name: "GoPay", logo: "gopay", desc: "Potong saldo GoPay langsung" },
+      { id: "ovo", name: "OVO", logo: "ovo", desc: "Notifikasi pembayaran ke aplikasi OVO" },
+      { id: "dana", name: "DANA", logo: "dana", desc: "Dompet digital DANA Indonesia" },
+      { id: "shopeepay", name: "ShopeePay", logo: "shopeepay", desc: "Saldo ShopeePay & SPayLater" },
     ]
   },
   {
     category: "Virtual Account (Cek Otomatis)",
     methods: [
-      { id: "bca_va", name: "BCA Virtual Account", logo: "🏦", desc: "BCA Mobile / myBCA / ATM BCA" },
-      { id: "mandiri_va", name: "Mandiri Virtual Account", logo: "🏛️", desc: "Livin' by Mandiri" },
-      { id: "bri_va", name: "BRI Virtual Account (BRIVA)", logo: "🟦", desc: "BRImo / ATM BRI" },
-      { id: "bni_va", name: "BNI Virtual Account", logo: "🟧", desc: "BNI Mobile Banking" },
+      { id: "bca_va", name: "BCA Virtual Account", logo: "bca_va", desc: "BCA Mobile / myBCA / ATM BCA" },
+      { id: "mandiri_va", name: "Mandiri Virtual Account", logo: "mandiri_va", desc: "Livin' by Mandiri" },
+      { id: "bri_va", name: "BRI Virtual Account (BRIVA)", logo: "bri_va", desc: "BRImo / ATM BRI" },
+      { id: "bni_va", name: "BNI Virtual Account", logo: "bni_va", desc: "BNI Mobile Banking" },
     ]
   },
   {
     category: "Kartu Kredit / Debit",
     methods: [
-      { id: "cc", name: "Kartu Kredit / Debit (Visa/Mastercard)", logo: "💳", desc: "Pembayaran aman dengan 3D Secure" },
+      { id: "cc", name: "Kartu Kredit / Debit (Visa/Mastercard)", logo: "cc", desc: "Pembayaran aman dengan 3D Secure" },
     ]
   }
 ];
@@ -155,13 +288,13 @@ export default function DashboardPage() {
     setTransactions([newTx, ...transactions]);
     setTitleInput("");
     setAmountInput("");
-    showToast("✨ Transaksi berhasil dicatat & auto-saved!");
+    showToast("Transaksi berhasil dicatat!");
   };
 
   // Hapus Transaksi
   const handleDeleteTransaction = (id: string) => {
     setTransactions(transactions.filter(t => t.id !== id));
-    showToast("🗑️ Transaksi telah dihapus");
+    showToast("Transaksi telah dihapus");
   };
 
   // Proses Bayar Tagihan
@@ -171,11 +304,9 @@ export default function DashboardPage() {
     const chosenMethodObj = PAYMENT_METHODS.flatMap(p => p.methods).find(m => m.id === selectedPayment);
     const methodLabel = chosenMethodObj ? chosenMethodObj.name : "Pembayaran Digital";
 
-    // 1. Update status tagihan jadi Lunas
     const updatedBills = bills.map(b => b.id === selectedBill.id ? { ...b, status: "Lunas" as const } : b);
     setBills(updatedBills);
 
-    // 2. Rekap otomatis ke daftar pengeluaran
     const newTx: Transaction = {
       id: Date.now().toString(),
       title: `Tagihan: ${selectedBill.name}`,
@@ -187,11 +318,10 @@ export default function DashboardPage() {
     };
 
     setTransactions([newTx, ...transactions]);
-    showToast(`🎉 Pembayaran ${selectedBill.name} via ${methodLabel} Berhasil!`);
+    showToast(`Pembayaran ${selectedBill.name} Berhasil!`);
     setSelectedBill(null);
   };
 
-  // Filtered transactions for feed
   const filteredTransactions = transactions.filter(t => {
     if (filterType === "pemasukan") return t.type === "pemasukan";
     if (filterType === "pengeluaran") return t.type === "pengeluaran";
@@ -200,28 +330,110 @@ export default function DashboardPage() {
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case "Gaji": case "Side Income": return "💰";
-      case "Kebutuhan Pokok": return "🛒";
-      case "Keinginan": return "☕";
-      case "Utilitas": return "⚡";
-      case "Internet": return "🌐";
-      case "Hiburan": return "🎬";
-      default: return "💸";
+      case "Gaji":
+      case "Side Income":
+        return <BriefcaseIcon className="w-4 h-4 text-emerald-600" />;
+      case "Kebutuhan Pokok":
+        return <ShoppingBagIcon className="w-4 h-4 text-blue-600" />;
+      case "Keinginan":
+        return <SparklesIcon className="w-4 h-4 text-amber-500" />;
+      case "Utilitas":
+        return <ZapIcon className="w-4 h-4 text-amber-500" />;
+      case "Internet":
+        return <WifiIcon className="w-4 h-4 text-sky-500" />;
+      case "Hiburan":
+        return <FilmIcon className="w-4 h-4 text-purple-500" />;
+      default:
+        return <DiamondIcon className="w-4 h-4 text-teal-500" />;
     }
   };
+
+  const renderBillIcon = (iconStr: string) => {
+    switch (iconStr) {
+      case "⚡":
+      case "utility":
+        return <ZapIcon className="w-5 h-5 sm:w-6 sm:h-6 text-amber-500" />;
+      case "📡":
+      case "internet":
+        return <WifiIcon className="w-5 h-5 sm:w-6 sm:h-6 text-sky-500" />;
+      case "💧":
+      case "water":
+        return <DropletIcon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-500" />;
+      case "🎬":
+      case "entertainment":
+        return <FilmIcon className="w-5 h-5 sm:w-6 sm:h-6 text-purple-500" />;
+      default:
+        return <ReceiptIcon className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-500" />;
+    }
+  };
+
+  const renderPaymentLogo = (logoKey: string) => {
+    switch (logoKey) {
+      case "qris":
+        return <QrCodeIcon className="w-5 h-5 text-emerald-600" />;
+      case "gopay":
+        return <WalletIcon className="w-5 h-5 text-emerald-500" />;
+      case "ovo":
+        return <WalletIcon className="w-5 h-5 text-purple-500" />;
+      case "dana":
+        return <WalletIcon className="w-5 h-5 text-sky-500" />;
+      case "shopeepay":
+        return <WalletIcon className="w-5 h-5 text-orange-500" />;
+      case "bca_va":
+        return <BankIcon className="w-5 h-5 text-blue-600" />;
+      case "mandiri_va":
+        return <BankIcon className="w-5 h-5 text-amber-600" />;
+      case "bri_va":
+        return <BankIcon className="w-5 h-5 text-blue-500" />;
+      case "bni_va":
+        return <BankIcon className="w-5 h-5 text-orange-600" />;
+      case "cc":
+      default:
+        return <CreditCardIcon className="w-5 h-5 text-indigo-500" />;
+    }
+  };
+
+  const NAV_TABS = [
+    { id: "dashboard", label: "Dashboard", icon: <DashboardIcon className="w-5 h-5" /> },
+    { id: "analitik", label: "Analitik", icon: <AnalyticsIcon className="w-5 h-5" /> },
+    { id: "transaksi", label: "Transaksi", icon: <CreditCardIcon className="w-5 h-5" /> },
+    { id: "tagihan", label: "Tagihan", icon: <ReceiptIcon className="w-5 h-5" /> },
+  ];
 
   return (
     <div className="min-h-screen bg-[#edf1eb] text-slate-800 flex flex-col lg:flex-row font-sans relative overflow-x-hidden selection:bg-emerald-200">
       
       {/* Toast Notification Modern */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-[#0b2523] text-emerald-300 border border-emerald-500/40 px-5 py-3.5 rounded-2xl shadow-2xl text-xs font-extrabold flex items-center gap-3 animate-in fade-in slide-in-from-top-5 duration-300 backdrop-blur-md">
-          <span>{toastMessage}</span>
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 z-50 bg-[#0b2523] text-emerald-300 border border-emerald-500/40 px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold flex items-center gap-3 animate-in fade-in slide-in-from-top-5 duration-300 backdrop-blur-md">
+          <CheckCircleIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
-      {/* Sidebar Navigasi Premium */}
-      <aside className="w-full lg:w-64 bg-[#0b2523] text-white p-6 flex flex-col justify-between shrink-0 shadow-2xl z-20">
+      {/* TOP HEADER UNTUK MOBILE (< lg) */}
+      <header className="lg:hidden bg-[#0b2523] text-white p-4 sticky top-0 z-30 shadow-md flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-white text-xs shadow-md">
+            SW
+          </div>
+          <div>
+            <h1 className="font-extrabold text-sm tracking-tight text-white leading-tight">SpendWise</h1>
+            <p className="text-[9px] text-emerald-400 font-bold uppercase tracking-wider">Mobile Studio</p>
+          </div>
+        </div>
+
+        <a
+          href="/"
+          className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 transition-colors"
+          title="Kembali ke Menu Utama"
+        >
+          <HomeIcon className="w-4 h-4" />
+        </a>
+      </header>
+
+      {/* SIDEBAR NAVIGATION UNTUK DESKTOP (>= lg) */}
+      <aside className="hidden lg:flex w-64 bg-[#0b2523] text-white p-6 flex-col justify-between shrink-0 shadow-2xl z-20">
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3 group cursor-pointer">
@@ -239,17 +451,12 @@ export default function DashboardPage() {
             href="/"
             className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all duration-300 shadow-sm hover:shadow-emerald-500/10 group hover:-translate-y-0.5 active:scale-95"
           >
-            <span className="text-base group-hover:-translate-x-1 transition-transform duration-300">🏠</span>
+            <HomeIcon className="w-4 h-4 text-emerald-400 group-hover:-translate-x-0.5 transition-transform duration-300" />
             <span>Kembali ke Menu Utama</span>
           </a>
 
           <nav className="space-y-2">
-            {[
-              { id: "dashboard", label: "Dashboard", icon: "📊" },
-              { id: "analitik", label: "Analitik", icon: "📈" },
-              { id: "transaksi", label: "Transaksi", icon: "💸" },
-              { id: "tagihan", label: "Tagihan & Utilities", icon: "📄" },
-            ].map((tab) => (
+            {NAV_TABS.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
@@ -259,7 +466,7 @@ export default function DashboardPage() {
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
-                <span className="group-hover:scale-125 transition-transform duration-300">{tab.icon}</span>
+                <span className="group-hover:scale-110 transition-transform duration-300">{tab.icon}</span>
                 {tab.label}
               </button>
             ))}
@@ -282,18 +489,42 @@ export default function DashboardPage() {
         </div>
       </aside>
 
+      {/* FIXED BOTTOM NAVIGATION UNTUK MOBILE (< lg) */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b2523]/95 backdrop-blur-lg border-t border-emerald-500/20 px-3 py-2 flex items-center justify-around shadow-2xl">
+        {NAV_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl transition-all ${
+                isActive ? "text-emerald-300 font-extrabold" : "text-slate-400 font-medium"
+              }`}
+            >
+              <div className={`p-1 rounded-xl ${isActive ? "bg-emerald-500/20" : ""}`}>
+                {tab.icon}
+              </div>
+              <span className="text-[10px]">{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
       {/* Main Content Area */}
-      <main className="flex-1 p-4 lg:p-8 overflow-y-auto">
-        <div className="max-w-6xl mx-auto space-y-6">
+      <main className="flex-1 p-3.5 sm:p-6 lg:p-8 overflow-y-auto pb-24 lg:pb-8">
+        <div className="max-w-6xl mx-auto space-y-5 sm:space-y-6">
 
           {/* Greeting Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-slate-200/60">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-1 border-b border-slate-200/60">
             <div>
-              <h1 className="text-xl sm:text-2xl font-black text-[#0b2523] tracking-tight">Selamat Datang, Hanif 👋</h1>
-              <p className="text-xs text-slate-500 font-medium">Berikut adalah ringkasan keuangan dan rekap transaksi Anda.</p>
+              <div className="flex items-center gap-2">
+                <h1 className="text-lg sm:text-2xl font-black text-[#0b2523] tracking-tight">Selamat Datang, Hanif</h1>
+                <SparklesIcon className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
+              </div>
+              <p className="text-[11px] sm:text-xs text-slate-500 font-medium">Ringkasan keuangan dan rekap transaksi Anda.</p>
             </div>
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span className="px-3 py-1.5 rounded-2xl bg-white border border-slate-200/80 text-[11px] font-extrabold text-slate-600 shadow-sm flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 text-[10px] sm:text-[11px] font-extrabold text-slate-600 shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 23 Agustus 2026
               </span>
@@ -302,22 +533,24 @@ export default function DashboardPage() {
 
           {/* TAB DASHBOARD UTAMA */}
           {activeTab === "dashboard" && (
-            <div className="space-y-6 animate-in fade-in duration-300">
+            <div className="space-y-5 sm:space-y-6 animate-in fade-in duration-300">
               
-              {/* 3 Headline Cards Warna Modern */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* 3 Headline Cards (Horizontal Snap Scroll di Mobile) */}
+              <div className="flex lg:grid lg:grid-cols-3 gap-3.5 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 custom-scrollbar">
                 
                 {/* Card 1: Total Saldo Netto */}
-                <div className="bg-gradient-to-br from-[#0b2523] via-[#123e3a] to-[#18524d] text-white p-6 rounded-[28px] border border-emerald-500/30 shadow-xl shadow-emerald-950/20 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 space-y-3 group relative overflow-hidden">
+                <div className="w-[85vw] sm:w-auto shrink-0 snap-center lg:w-full bg-gradient-to-br from-[#0b2523] via-[#123e3a] to-[#18524d] text-white p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] border border-emerald-500/30 shadow-xl shadow-emerald-950/20 space-y-3 group relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-36 h-36 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300/90 group-hover:text-emerald-200 transition-colors">Total Saldo Netto</span>
-                    <span className="p-2 rounded-xl bg-white/10 text-emerald-300 backdrop-blur-md text-xs">💳</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300/90">Total Saldo Netto</span>
+                    <div className="p-2 rounded-xl bg-white/10 text-emerald-300 backdrop-blur-md">
+                      <DiamondIcon className="w-4 h-4 text-emerald-300" />
+                    </div>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-black text-white tracking-tight group-hover:scale-[1.02] transition-transform origin-left">{formatRupiah(netBalance)}</p>
+                    <p className="text-xl sm:text-3xl font-black text-white tracking-tight">{formatRupiah(netBalance)}</p>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-emerald-300 font-extrabold pt-1">
+                  <div className="flex items-center gap-2 text-[10px] sm:text-[11px] text-emerald-300 font-extrabold pt-1">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -327,46 +560,54 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Card 2: Total Pemasukan */}
-                <div className="bg-gradient-to-br from-emerald-100/90 via-emerald-50 to-teal-100/80 p-6 rounded-[28px] border border-emerald-300/80 shadow-md hover:shadow-xl hover:border-emerald-400 hover:-translate-y-1.5 transition-all duration-300 space-y-3 group relative overflow-hidden">
+                <div className="w-[85vw] sm:w-auto shrink-0 snap-center lg:w-full bg-gradient-to-br from-emerald-100/90 via-emerald-50 to-teal-100/80 p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] border border-emerald-300/80 shadow-md space-y-3 group relative overflow-hidden">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800/90 group-hover:text-emerald-900 transition-colors">Total Pemasukan</span>
-                    <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-700 text-xs font-black">📈 +12.4%</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800/90">Total Pemasukan</span>
+                    <div className="p-1.5 sm:p-2 rounded-xl bg-emerald-500/10 text-emerald-700 text-[10px] sm:text-xs font-black flex items-center gap-1">
+                      <AnalyticsIcon className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>+12.4%</span>
+                    </div>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight group-hover:scale-[1.02] transition-transform origin-left">{formatRupiah(totalIncome)}</p>
+                    <p className="text-xl sm:text-3xl font-black text-emerald-700 tracking-tight">{formatRupiah(totalIncome)}</p>
                   </div>
-                  <p className="text-[11px] text-emerald-800/80 font-bold flex items-center gap-1">
-                    <span>{transactions.filter(t => t.type === "pemasukan").length} Transaksi Ter-rekap</span>
+                  <p className="text-[10px] sm:text-[11px] text-emerald-800/80 font-bold">
+                    {transactions.filter(t => t.type === "pemasukan").length} Transaksi Ter-rekap
                   </p>
                 </div>
 
                 {/* Card 3: Total Pengeluaran */}
-                <div className="bg-gradient-to-br from-rose-100/90 via-rose-50 to-amber-100/80 p-6 rounded-[28px] border border-rose-300/80 shadow-md hover:shadow-xl hover:border-rose-400 hover:-translate-y-1.5 transition-all duration-300 space-y-3 group relative overflow-hidden">
+                <div className="w-[85vw] sm:w-auto shrink-0 snap-center lg:w-full bg-gradient-to-br from-rose-100/90 via-rose-50 to-amber-100/80 p-5 sm:p-6 rounded-[24px] sm:rounded-[28px] border border-rose-300/80 shadow-md space-y-3 group relative overflow-hidden">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-rose-800/90 group-hover:text-rose-900 transition-colors">Total Pengeluaran</span>
-                    <span className="p-2 rounded-xl bg-rose-500/10 text-rose-700 text-xs font-black">📉 Cash Out</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-rose-800/90">Total Pengeluaran</span>
+                    <div className="p-1.5 sm:p-2 rounded-xl bg-rose-500/10 text-rose-700 text-[10px] sm:text-xs font-black flex items-center gap-1">
+                      <TrendingDownIcon className="w-3.5 h-3.5 text-rose-600" />
+                      <span>Cash Out</span>
+                    </div>
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-black text-rose-700 tracking-tight group-hover:scale-[1.02] transition-transform origin-left">{formatRupiah(totalExpense)}</p>
+                    <p className="text-xl sm:text-3xl font-black text-rose-700 tracking-tight">{formatRupiah(totalExpense)}</p>
                   </div>
-                  <p className="text-[11px] text-rose-800/80 font-bold flex items-center gap-1">
-                    <span>{transactions.filter(t => t.type === "pengeluaran").length} Transaksi Ter-rekap</span>
+                  <p className="text-[10px] sm:text-[11px] text-rose-800/80 font-bold">
+                    {transactions.filter(t => t.type === "pengeluaran").length} Transaksi Ter-rekap
                   </p>
                 </div>
 
               </div>
 
               {/* Form Input & Live Transaction Feed */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 
                 {/* Form Input Transaksi Modern */}
-                <div className="bg-white p-6 rounded-[28px] border border-slate-200/80 shadow-md hover:shadow-lg transition-all space-y-4">
+                <div className="bg-white p-4 sm:p-6 rounded-[24px] sm:rounded-[28px] border border-slate-200/80 shadow-md space-y-4">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                     <div className="flex items-center gap-2">
-                      <span className="text-lg">📝</span>
-                      <h3 className="text-sm font-extrabold text-[#0b2523]">Catat Transaksi Baru</h3>
+                      <div className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+                        <EditIcon className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">Catat Transaksi Baru</h3>
                     </div>
-                    <span className="text-[10px] bg-emerald-50 text-emerald-700 font-extrabold px-2.5 py-1 rounded-full border border-emerald-200">
+                    <span className="text-[9px] sm:text-[10px] bg-emerald-50 text-emerald-700 font-extrabold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border border-emerald-200">
                       Auto-Save
                     </span>
                   </div>
@@ -379,8 +620,8 @@ export default function DashboardPage() {
                         required
                         value={titleInput}
                         onChange={(e) => setTitleInput(e.target.value)}
-                        placeholder="Contoh: Starbucks Coffee / Gaji"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/10 transition-all"
+                        placeholder="Contoh: Starbucks / Gaji"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white transition-all"
                       />
                     </div>
 
@@ -392,7 +633,7 @@ export default function DashboardPage() {
                         value={amountInput}
                         onChange={(e) => setAmountInput(e.target.value)}
                         placeholder="50000"
-                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/10 transition-all"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500 focus:bg-white transition-all"
                       />
                     </div>
 
@@ -427,24 +668,24 @@ export default function DashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-3 bg-gradient-to-r from-[#0b2523] to-[#164e48] hover:from-[#103734] hover:to-[#1b5d56] text-white text-xs font-bold rounded-xl transition-all shadow-md hover:shadow-lg active:scale-95 cursor-pointer mt-2 flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-gradient-to-r from-[#0b2523] to-[#164e48] hover:from-[#103734] hover:to-[#1b5d56] text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer mt-2 flex items-center justify-center gap-2"
                     >
                       <span>Simpan Transaksi</span>
-                      <span>✨</span>
+                      <SparklesIcon className="w-3.5 h-3.5 text-emerald-300" />
                     </button>
                   </form>
                 </div>
 
-                {/* List Transaksi Terakhir dengan Filter Interaktif */}
-                <div className="lg:col-span-2 bg-white p-6 rounded-[28px] border border-slate-200/80 shadow-md space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100">
+                {/* List Transaksi Terakhir */}
+                <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-[24px] sm:rounded-[28px] border border-slate-200/80 shadow-md space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-slate-100">
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#0b2523]">Rekap Riwayat Transaksi</h3>
+                      <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">Riwayat Transaksi</h3>
                       <p className="text-[10px] text-slate-400 font-medium">Tersimpan otomatis di browser lokal</p>
                     </div>
 
                     {/* Filter Quick-Buttons */}
-                    <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl">
+                    <div className="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl self-start sm:self-auto">
                       {[
                         { id: "semua", label: "Semua" },
                         { id: "pemasukan", label: "Masuk" },
@@ -453,7 +694,7 @@ export default function DashboardPage() {
                         <button
                           key={f.id}
                           onClick={() => setFilterType(f.id as any)}
-                          className={`px-3 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
                             filterType === f.id
                               ? "bg-white text-[#0b2523] shadow-sm"
                               : "text-slate-500 hover:text-slate-800"
@@ -466,39 +707,39 @@ export default function DashboardPage() {
                   </div>
 
                   {/* List Feed */}
-                  <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1 custom-scrollbar">
+                  <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1 custom-scrollbar">
                     {filteredTransactions.length === 0 ? (
                       <div className="py-8 text-center text-xs text-slate-400 font-medium">
-                        Tidak ada transaksi dalam kategori ini.
+                        Tidak ada transaksi.
                       </div>
                     ) : (
                       filteredTransactions.map((tx) => (
                         <div
                           key={tx.id}
-                          className="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-100 hover:border-emerald-200 transition-all duration-200 flex items-center justify-between group hover:translate-x-1"
+                          className="p-3 rounded-xl sm:rounded-2xl bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-100 hover:border-emerald-200 transition-all duration-200 flex items-center justify-between group"
                         >
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-base shadow-sm group-hover:scale-110 transition-transform">
+                          <div className="flex items-center gap-2.5 sm:gap-3 overflow-hidden">
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-sm shadow-sm shrink-0">
                               {getCategoryIcon(tx.category)}
                             </div>
-                            <div className="space-y-0.5">
-                              <p className="text-xs font-extrabold text-[#0b2523] group-hover:text-emerald-950">{tx.title}</p>
-                              <p className="text-[10px] text-slate-400 font-medium">
-                                {tx.category} • {tx.date} {tx.paymentMethod ? `via ${tx.paymentMethod}` : ""}
+                            <div className="space-y-0.5 truncate">
+                              <p className="text-xs font-extrabold text-[#0b2523] truncate">{tx.title}</p>
+                              <p className="text-[9px] sm:text-[10px] text-slate-400 font-medium truncate">
+                                {tx.category} • {tx.date}
                               </p>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-3">
-                            <span className={`text-xs font-black transition-transform group-hover:scale-105 ${tx.type === "pemasukan" ? "text-emerald-600" : "text-rose-600"}`}>
+                          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                            <span className={`text-xs font-black ${tx.type === "pemasukan" ? "text-emerald-600" : "text-rose-600"}`}>
                               {tx.type === "pemasukan" ? "+" : "-"}{formatRupiah(tx.amount)}
                             </span>
                             <button
                               onClick={() => handleDeleteTransaction(tx.id)}
                               title="Hapus"
-                              className="text-slate-300 hover:text-rose-500 text-xs opacity-0 group-hover:opacity-100 transition-opacity p-1"
+                              className="text-slate-400 hover:text-rose-500 text-xs p-1"
                             >
-                              ✕
+                              <TrashIcon className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
@@ -523,27 +764,25 @@ export default function DashboardPage() {
 
           {/* TAB TRANSAKSI */}
           {activeTab === "transaksi" && (
-            <div className="bg-white rounded-[28px] border border-slate-200/80 shadow-md p-6 space-y-4 animate-in fade-in duration-300">
-              <h2 className="text-lg font-black text-[#0b2523]">Daftar Lengkap Transaksi Ter-rekap</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+            <div className="bg-white rounded-[24px] sm:rounded-[28px] border border-slate-200/80 shadow-md p-4 sm:p-6 space-y-4 animate-in fade-in duration-300">
+              <h2 className="text-base sm:text-lg font-black text-[#0b2523]">Daftar Lengkap Transaksi</h2>
+              <div className="overflow-x-auto -mx-4 sm:mx-0">
+                <table className="w-full text-left border-collapse min-w-[500px]">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-100 text-[10px] text-slate-400 font-black uppercase">
                       <th className="p-3">Tanggal</th>
                       <th className="p-3">Keterangan</th>
                       <th className="p-3">Kategori</th>
-                      <th className="p-3">Metode Bayar</th>
                       <th className="p-3 text-right">Nominal</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs">
                     {transactions.map((t) => (
                       <tr key={t.id} className="hover:bg-emerald-50/40 transition-colors">
-                        <td className="p-3 font-medium text-slate-500">{t.date}</td>
+                        <td className="p-3 font-medium text-slate-500 whitespace-nowrap">{t.date}</td>
                         <td className="p-3 font-bold text-[#0b2523]">{t.title}</td>
                         <td className="p-3"><span className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">{t.category}</span></td>
-                        <td className="p-3 text-slate-500 font-medium">{t.paymentMethod || "Direct"}</td>
-                        <td className={`p-3 text-right font-black ${t.type === "pemasukan" ? "text-emerald-600" : "text-rose-600"}`}>
+                        <td className={`p-3 text-right font-black whitespace-nowrap ${t.type === "pemasukan" ? "text-emerald-600" : "text-rose-600"}`}>
                           {t.type === "pemasukan" ? "+" : "-"}{formatRupiah(t.amount)}
                         </td>
                       </tr>
@@ -556,44 +795,47 @@ export default function DashboardPage() {
 
           {/* TAB TAGIHAN & UTILITIES */}
           {(activeTab === "tagihan" || activeTab === "dashboard") && (
-            <div className="bg-white rounded-[28px] border border-slate-200/80 shadow-md p-6 space-y-4 animate-in fade-in duration-300">
+            <div className="bg-white rounded-[24px] sm:rounded-[28px] border border-slate-200/80 shadow-md p-4 sm:p-6 space-y-4 animate-in fade-in duration-300">
               <div className="flex items-center justify-between pb-1">
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#0b2523]">Daftar Tagihan Bulanan</h3>
-                  <p className="text-xs text-slate-400">Pembayaran tagihan akan otomatis memotong kas & ter-rekap di pengeluaran.</p>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">Tagihan Bulanan</h3>
+                  <p className="text-[11px] text-slate-400">Pembayaran tagihan otomatis ter-rekap di pengeluaran.</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                 {bills.map((bill) => (
                   <div
                     key={bill.id}
-                    className="p-5 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-white hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-pointer"
+                    className="p-4 sm:p-5 rounded-2xl border border-slate-100 bg-slate-50/60 hover:bg-white hover:border-emerald-300 hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-3 sm:space-y-4 group"
                   >
                     <div className="flex items-start justify-between">
-                      <span className="text-3xl group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300">{bill.icon}</span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase transition-colors ${bill.status === "Lunas" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800 animate-pulse"}`}>
+                      <div className="p-2 sm:p-2.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                        {renderBillIcon(bill.icon)}
+                      </div>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase ${bill.status === "Lunas" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800 animate-pulse"}`}>
                         {bill.status}
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-xs font-extrabold text-[#0b2523] group-hover:text-emerald-950">{bill.name}</h4>
+                      <h4 className="text-xs font-extrabold text-[#0b2523]">{bill.name}</h4>
                       <p className="text-[10px] text-slate-400 font-medium">Jatuh Tempo: {bill.dueDate}</p>
-                      <p className="text-base font-black text-[#0b2523] mt-1">{formatRupiah(bill.amount)}</p>
+                      <p className="text-sm sm:text-base font-black text-[#0b2523] mt-1">{formatRupiah(bill.amount)}</p>
                     </div>
 
                     {bill.status === "Belum Bayar" ? (
                       <button
                         onClick={() => setSelectedBill(bill)}
-                        className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-md hover:shadow-emerald-600/30 active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <span>Bayar Sekarang</span>
-                        <span className="text-xs">→</span>
+                        <ArrowRightIcon className="w-3.5 h-3.5" />
                       </button>
                     ) : (
-                      <div className="w-full py-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold rounded-xl text-center">
-                        ✓ Lunas Terbayar
+                      <div className="w-full py-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] sm:text-[11px] font-extrabold rounded-xl text-center flex items-center justify-center gap-1.5">
+                        <CheckCircleIcon className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Lunas Terbayar</span>
                       </div>
                     )}
                   </div>
@@ -605,58 +847,68 @@ export default function DashboardPage() {
         </div>
       </main>
 
-      {/* MODAL PEMBAYARAN TAGIHAN */}
+      {/* MODAL PEMBAYARAN TAGIHAN (MOBILE BOTTOM SHEET & DESKTOP CENTER) */}
       {selectedBill && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-[32px] max-w-md w-full p-6 space-y-5 shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h3 className="text-base font-black text-[#0b2523]">Konfirmasi Pembayaran</h3>
-                <p className="text-xs text-slate-400 font-medium">{selectedBill.name}</p>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-t-[32px] sm:rounded-[28px] max-w-md w-full p-5 sm:p-6 space-y-4 sm:space-y-5 shadow-2xl border border-slate-100 animate-in slide-in-from-bottom-10 sm:zoom-in-95 duration-200 max-h-[85vh] flex flex-col justify-between">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-100">
+                  {renderBillIcon(selectedBill.icon)}
+                </div>
+                <div>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">{selectedBill.name}</h3>
+                  <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium">Jatuh Tempo: {selectedBill.dueDate}</p>
+                </div>
               </div>
               <button
                 onClick={() => setSelectedBill(null)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center transition-colors"
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
               >
-                ✕
+                <XIcon className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200/60 flex justify-between items-center shadow-inner">
-              <span className="text-xs font-bold text-slate-600">Total Tagihan:</span>
-              <span className="text-lg font-black text-emerald-700">{formatRupiah(selectedBill.amount)}</span>
+            {/* Nominal */}
+            <div className="bg-emerald-50/60 border border-emerald-100 p-3.5 sm:p-4 rounded-2xl flex items-center justify-between">
+              <span className="text-xs font-bold text-slate-600">Total Tagihan</span>
+              <span className="text-base sm:text-lg font-black text-emerald-700">{formatRupiah(selectedBill.amount)}</span>
             </div>
 
-            <div className="space-y-3 max-h-[280px] overflow-y-auto pr-1 custom-scrollbar">
-              <p className="text-[10px] font-black uppercase text-slate-400">Pilih Metode Pembayaran Real:</p>
-              {PAYMENT_METHODS.map((group, idx) => (
-                <div key={idx} className="space-y-1.5">
-                  <span className="text-[10px] font-bold text-slate-500 tracking-wider">{group.category}</span>
-                  <div className="space-y-1">
-                    {group.methods.map((method) => (
+            {/* Payment Options */}
+            <div className="space-y-3 overflow-y-auto max-h-[220px] sm:max-h-[260px] pr-1 custom-scrollbar">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Pilih Metode Pembayaran</p>
+              
+              {PAYMENT_METHODS.map((cat, idx) => (
+                <div key={idx} className="space-y-2">
+                  <p className="text-[10px] font-extrabold text-emerald-900/70">{cat.category}</p>
+                  <div className="space-y-1.5">
+                    {cat.methods.map((method) => (
                       <label
                         key={method.id}
                         onClick={() => setSelectedPayment(method.id)}
-                        className={`p-3 rounded-2xl border flex items-center justify-between cursor-pointer transition-all duration-200 active:scale-[0.98] ${
+                        className={`p-2.5 sm:p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
                           selectedPayment === method.id
-                            ? "border-emerald-500 bg-emerald-50/60 shadow-md shadow-emerald-500/10 ring-1 ring-emerald-500"
-                            : "border-slate-100 bg-slate-50/50 hover:bg-slate-100/80"
+                            ? "bg-emerald-50/80 border-emerald-500 shadow-sm"
+                            : "bg-slate-50/50 border-slate-200/80 hover:bg-slate-100/60"
                         }`}
                       >
-                        <div className="flex items-center gap-3">
-                          <span className="text-xl">{method.logo}</span>
+                        <div className="flex items-center gap-2.5 sm:gap-3">
+                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center shrink-0">
+                            {renderPaymentLogo(method.logo)}
+                          </div>
                           <div>
-                            <p className="text-xs font-bold text-[#0b2523]">{method.name}</p>
-                            <p className="text-[9px] text-slate-400 font-medium">{method.desc}</p>
+                            <p className="text-xs font-extrabold text-[#0b2523]">{method.name}</p>
+                            <p className="text-[9px] sm:text-[10px] text-slate-400">{method.desc}</p>
                           </div>
                         </div>
-                        <input
-                          type="radio"
-                          name="payment_method"
-                          checked={selectedPayment === method.id}
-                          onChange={() => setSelectedPayment(method.id)}
-                          className="accent-emerald-600"
-                        />
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedPayment === method.id ? "border-emerald-600 bg-emerald-600" : "border-slate-300"
+                        }`}>
+                          {selectedPayment === method.id && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                        </div>
                       </label>
                     ))}
                   </div>
@@ -664,20 +916,23 @@ export default function DashboardPage() {
               ))}
             </div>
 
-            <div className="pt-2 flex gap-3">
+            {/* Modal Actions */}
+            <div className="flex items-center gap-2.5 pt-2">
               <button
                 onClick={() => setSelectedBill(null)}
-                className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer"
+                className="flex-1 py-3 text-xs font-bold text-slate-500 hover:text-slate-800 rounded-xl hover:bg-slate-100 transition-colors"
               >
                 Batal
               </button>
               <button
                 onClick={handleConfirmBillPayment}
-                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-all shadow-md hover:shadow-emerald-600/30 active:scale-95 cursor-pointer"
+                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
-                Bayar & Rekap Auto
+                <span>Konfirmasi</span>
+                <ArrowRightIcon className="w-3.5 h-3.5" />
               </button>
             </div>
+
           </div>
         </div>
       )}
