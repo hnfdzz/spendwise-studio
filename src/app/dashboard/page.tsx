@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import AnalyticsTab from "@/components/tabs/AnalyticsTab";
 
 export interface Transaction {
@@ -156,13 +156,6 @@ const XIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
-const DEFAULT_TRANSACTIONS: Transaction[] = [
-  { id: "1", title: "Gaji Bulanan", amount: 8500000, type: "pemasukan", category: "Gaji", date: "2026-08-01", paymentMethod: "Transfer Bank" },
-  { id: "2", title: "Belanja Bulanan Supermarket", amount: 1200000, type: "pengeluaran", category: "Kebutuhan Pokok", date: "2026-08-05", paymentMethod: "BCA VA" },
-  { id: "3", title: "Project Freelance Web Design", amount: 3500000, type: "pemasukan", category: "Side Income", date: "2026-08-10", paymentMethod: "GoPay" },
-  { id: "4", title: "Starbucks Coffee", amount: 50000, type: "pengeluaran", category: "Keinginan", date: "2026-08-22", paymentMethod: "Manual Input" },
-];
-
 const DEFAULT_BILLS: Bill[] = [
   { id: "b1", name: "Listrik PLN & Token", category: "Utilitas", amount: 450000, dueDate: "25 Aug 2026", status: "Belum Bayar", icon: "utility" },
   { id: "b2", name: "Internet Biznet Home 100Mbps", category: "Internet", amount: 375000, dueDate: "28 Aug 2026", status: "Belum Bayar", icon: "internet" },
@@ -204,10 +197,12 @@ const PAYMENT_METHODS = [
 ];
 
 export default function DashboardPage() {
+  const hasSeededRef = useRef(false);
   const [activeTab, setActiveTab] = useState<"dashboard" | "analitik" | "transaksi" | "tagihan">("dashboard");
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [filterType, setFilterType] = useState<"semua" | "pemasukan" | "pengeluaran">("semua");
 
@@ -221,45 +216,71 @@ export default function DashboardPage() {
   const [selectedBill, setSelectedBill] = useState<Bill | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<string>("qris");
 
-  // Load Data dari localStorage
-  useEffect(() => {
-    const savedTx = localStorage.getItem("spendwise_transactions_v3");
-    const savedBills = localStorage.getItem("spendwise_bills_v3");
-
-    if (savedTx) {
-      setTransactions(JSON.parse(savedTx));
-    } else {
-      setTransactions(DEFAULT_TRANSACTIONS);
-      localStorage.setItem("spendwise_transactions_v3", JSON.stringify(DEFAULT_TRANSACTIONS));
-    }
-
-    if (savedBills) {
-      setBills(JSON.parse(savedBills));
-    } else {
-      setBills(DEFAULT_BILLS);
-      localStorage.setItem("spendwise_bills_v3", JSON.stringify(DEFAULT_BILLS));
-    }
-
-    setIsInitialized(true);
-  }, []);
-
-  // Auto-Save ke localStorage
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem("spendwise_transactions_v3", JSON.stringify(transactions));
-    }
-  }, [transactions, isInitialized]);
-
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem("spendwise_bills_v3", JSON.stringify(bills));
-    }
-  }, [bills, isInitialized]);
-
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
   };
+
+  // Load Data dari PostgreSQL via API Routes
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchDashboardData() {
+      try {
+        setIsLoading(true);
+        const [txRes, billsRes] = await Promise.all([
+          fetch("/api/transactions"),
+          fetch("/api/bills"),
+        ]);
+
+        if (txRes.status === 401 || billsRes.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+
+        if (txRes.ok) {
+          const txData: Transaction[] = await txRes.json();
+          if (isMounted) setTransactions(txData);
+        }
+
+        if (billsRes.ok) {
+          const billsData: Bill[] = await billsRes.json();
+         if (billsData.length === 0 && !hasSeededRef.current) {
+          hasSeededRef.current = true;
+          
+            const seededBills = await Promise.all(
+              DEFAULT_BILLS.map((b) =>
+                fetch("/api/bills", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    name: b.name,
+                    category: b.category,
+                    amount: b.amount,
+                    dueDate: b.dueDate,
+                    icon: b.icon,
+                  }),
+                }).then((r) => (r.ok ? r.json() : null))
+              )
+            );
+            if (isMounted) setBills(seededBills.filter(Boolean));
+          } else if (isMounted) {
+            setBills(billsData);
+          }
+        }
+      } catch (error) {
+        console.error("Gagal memuat data dashboard:", error);
+        if (isMounted) showToast("Gagal terhubung ke server database");
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    }
+
+    fetchDashboardData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Kalkulasi Finansial
   const totalIncome = transactions.filter(t => t.type === "pemasukan").reduce((acc, curr) => acc + curr.amount, 0);
@@ -270,56 +291,88 @@ export default function DashboardPage() {
     return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(val);
   };
 
-  // Tambah Transaksi Manual
-  const handleAddTransaction = (e: React.FormEvent) => {
+  // Tambah Transaksi Manual ke Neon DB
+  const handleAddTransaction = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!titleInput || !amountInput) return;
+    if (!titleInput || !amountInput || isSubmitting) return;
 
-    const newTx: Transaction = {
-      id: Date.now().toString(),
-      title: titleInput,
-      amount: parseFloat(amountInput),
-      type: typeInput,
-      category: categoryInput,
-      date: new Date().toISOString().split("T")[0],
-      paymentMethod: "Manual Input",
-    };
+    try {
+      setIsSubmitting(true);
+      const res = await fetch("/api/transactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: titleInput,
+          amount: parseFloat(amountInput),
+          type: typeInput,
+          category: categoryInput,
+          date: new Date().toISOString().split("T")[0],
+          paymentMethod: "Manual Input",
+        }),
+      });
 
-    setTransactions([newTx, ...transactions]);
-    setTitleInput("");
-    setAmountInput("");
-    showToast("Transaksi berhasil dicatat!");
+      if (!res.ok) throw new Error("Gagal menyimpan transaksi");
+
+      const createdTx: Transaction = await res.json();
+      setTransactions((prev) => [createdTx, ...prev]);
+      setTitleInput("");
+      setAmountInput("");
+      showToast("Transaksi berhasil tersimpan ke Cloud!");
+    } catch (error) {
+      console.error(error);
+      showToast("Gagal menyimpan transaksi ke database");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  // Hapus Transaksi
-  const handleDeleteTransaction = (id: string) => {
-    setTransactions(transactions.filter(t => t.id !== id));
-    showToast("Transaksi telah dihapus");
+  // Hapus Transaksi dari Neon DB
+  const handleDeleteTransaction = async (id: string) => {
+    const previousTransactions = transactions;
+    setTransactions((prev) => prev.filter((t) => t.id !== id));
+
+    try {
+      const res = await fetch(`/api/transactions/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!res.ok) throw new Error("Gagal menghapus transaksi");
+      showToast("Transaksi telah dihapus dari database");
+    } catch (error) {
+      console.error(error);
+      setTransactions(previousTransactions);
+      showToast("Gagal menghapus transaksi");
+    }
   };
 
-  // Proses Bayar Tagihan
-  const handleConfirmBillPayment = () => {
-    if (!selectedBill) return;
+  // Proses Bayar Tagihan (Update Bill + Catat Pengeluaran di Neon DB)
+  const handleConfirmBillPayment = async () => {
+    if (!selectedBill || isSubmitting) return;
 
     const chosenMethodObj = PAYMENT_METHODS.flatMap(p => p.methods).find(m => m.id === selectedPayment);
     const methodLabel = chosenMethodObj ? chosenMethodObj.name : "Pembayaran Digital";
 
-    const updatedBills = bills.map(b => b.id === selectedBill.id ? { ...b, status: "Lunas" as const } : b);
-    setBills(updatedBills);
+    try {
+      setIsSubmitting(true);
+      const res = await fetch(`/api/bills/${selectedBill.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentMethod: methodLabel }),
+      });
 
-    const newTx: Transaction = {
-      id: Date.now().toString(),
-      title: `Tagihan: ${selectedBill.name}`,
-      amount: selectedBill.amount,
-      type: "pengeluaran",
-      category: selectedBill.category,
-      date: new Date().toISOString().split("T")[0],
-      paymentMethod: methodLabel,
-    };
+      if (!res.ok) throw new Error("Gagal memproses pembayaran");
 
-    setTransactions([newTx, ...transactions]);
-    showToast(`Pembayaran ${selectedBill.name} Berhasil!`);
-    setSelectedBill(null);
+      const data: { bill: Bill; transaction: Transaction } = await res.json();
+      setBills((prev) => prev.map((b) => (b.id === data.bill.id ? data.bill : b)));
+      setTransactions((prev) => [data.transaction, ...prev]);
+      showToast(`Pembayaran ${selectedBill.name} Berhasil!`);
+      setSelectedBill(null);
+    } catch (error) {
+      console.error(error);
+      showToast("Gagal memproses pembayaran tagihan");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const filteredTransactions = transactions.filter(t => {
@@ -526,7 +579,7 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2 self-start sm:self-auto">
               <span className="px-2.5 py-1 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 text-[10px] sm:text-[11px] font-extrabold text-slate-600 shadow-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                23 Agustus 2026
+                {isLoading ? "Menyinkronkan..." : "Neon Cloud Terhubung"}
               </span>
             </div>
           </div>
@@ -555,7 +608,7 @@ export default function DashboardPage() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                     </span>
-                    <span>Ter-sync Realtime</span>
+                    <span>Ter-sync Neon DB</span>
                   </div>
                 </div>
 
@@ -608,7 +661,7 @@ export default function DashboardPage() {
                       <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">Catat Transaksi Baru</h3>
                     </div>
                     <span className="text-[9px] sm:text-[10px] bg-emerald-50 text-emerald-700 font-extrabold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border border-emerald-200">
-                      Auto-Save
+                      Cloud Sync
                     </span>
                   </div>
 
@@ -668,9 +721,10 @@ export default function DashboardPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-3 bg-gradient-to-r from-[#0b2523] to-[#164e48] hover:from-[#103734] hover:to-[#1b5d56] text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer mt-2 flex items-center justify-center gap-2"
+                      disabled={isSubmitting}
+                      className="w-full py-3 bg-gradient-to-r from-[#0b2523] to-[#164e48] hover:from-[#103734] hover:to-[#1b5d56] disabled:opacity-60 text-white text-xs font-bold rounded-xl transition-all shadow-md active:scale-95 cursor-pointer mt-2 flex items-center justify-center gap-2"
                     >
-                      <span>Simpan Transaksi</span>
+                      <span>{isSubmitting ? "Menyimpan..." : "Simpan Transaksi"}</span>
                       <SparklesIcon className="w-3.5 h-3.5 text-emerald-300" />
                     </button>
                   </form>
@@ -681,7 +735,7 @@ export default function DashboardPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-slate-100">
                     <div>
                       <h3 className="text-xs sm:text-sm font-extrabold text-[#0b2523]">Riwayat Transaksi</h3>
-                      <p className="text-[10px] text-slate-400 font-medium">Tersimpan otomatis di browser lokal</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Tersinkronisasi dengan Neon PostgreSQL</p>
                     </div>
 
                     {/* Filter Quick-Buttons */}
@@ -708,7 +762,11 @@ export default function DashboardPage() {
 
                   {/* List Feed */}
                   <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1 custom-scrollbar">
-                    {filteredTransactions.length === 0 ? (
+                    {isLoading ? (
+                      <div className="py-8 text-center text-xs text-slate-400 font-medium">
+                        Memuat data transaksi dari database...
+                      </div>
+                    ) : filteredTransactions.length === 0 ? (
                       <div className="py-8 text-center text-xs text-slate-400 font-medium">
                         Tidak ada transaksi.
                       </div>
@@ -920,15 +978,17 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2.5 pt-2">
               <button
                 onClick={() => setSelectedBill(null)}
+                disabled={isSubmitting}
                 className="flex-1 py-3 text-xs font-bold text-slate-500 hover:text-slate-800 rounded-xl hover:bg-slate-100 transition-colors"
               >
                 Batal
               </button>
               <button
                 onClick={handleConfirmBillPayment}
-                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                disabled={isSubmitting}
+                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
-                <span>Konfirmasi</span>
+                <span>{isSubmitting ? "Memproses..." : "Konfirmasi"}</span>
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </button>
             </div>
